@@ -1,0 +1,2 @@
+print("Executing component EXP_BITLOCKER.BITLOCKER_NOK_FAILED")
+sys.exit("Aborting EXP_BITLOCKER.BITLOCKER_NOK_FAILED")

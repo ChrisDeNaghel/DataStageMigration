@@ -1,0 +1,361 @@
+{
+   "email_notifications" : {
+      "no_alert_for_skipped_runs" : false,
+      "on_failure" : [
+         "%FAILURE_EMAIL_ADDRESS%"
+      ],
+      "on_start" : [
+         "user.name@databricks.com",
+         "%EMAIL_ADDRESS%"
+      ],
+      "on_success" : [
+         "%SUCCESS_EMAIL_ADDRESS%"
+      ]
+   },
+   "max_concurrent_runs" : 10,
+   "name" : "EXP_BITLOCKER",
+   "notification_settings" : {
+      "no_alert_for_canceled_runs" : false,
+      "no_alert_for_skipped_runs" : false
+   },
+   "run_as" : {
+      "user_name" : "%USER_NAME%"
+   },
+   "schedule" : {
+      "pause_status" : "PAUSED",
+      "quartz_cron_expression" : "20 30 * * * ?",
+      "timezone_id" : "Europe/London"
+   },
+   "tags" : {
+      "cost-center" : "engineering",
+      "team" : "jobs"
+   },
+   "tasks" : [
+      {
+         "description" : "",
+         "email_notifications" : {},
+         "existing_cluster_id" : "%CLUSTER_ID%",
+         "max_retries" : 3,
+         "min_retry_interval_millis" : 2000,
+         "notebook_task" : {
+            "base_parameters" : {
+               "v_job_nm" : "",
+               "v_run_id" : ""
+            },
+            "notebook_path" : "/Workspace/Users/EXP_BITLOCKER_Start",
+            "source" : "WORKSPACE"
+         },
+         "notification_settings" : {
+            "alert_on_last_attempt" : false,
+            "no_alert_for_canceled_runs" : false,
+            "no_alert_for_skipped_runs" : false
+         },
+         "retry_on_timeout" : false,
+         "task_key" : "Start",
+         "webhook_notifications" : {}
+      },
+      {
+         "description" : "",
+         "email_notifications" : {},
+         "existing_cluster_id" : "%CLUSTER_ID%",
+         "max_retries" : 3,
+         "min_retry_interval_millis" : 2000,
+         "notebook_task" : {
+            "notebook_path" : "/Workspace/Users/EXP_BITLOCKER",
+            "source" : "WORKSPACE"
+         },
+         "notification_settings" : {
+            "alert_on_last_attempt" : false,
+            "no_alert_for_canceled_runs" : false,
+            "no_alert_for_skipped_runs" : false
+         },
+         "retry_on_timeout" : false,
+         "run_if" : "ALL_SUCCESS",
+         "task_key" : "FF2STG_Gestart",
+         "webhook_notifications" : {}
+      },
+      {
+         "depends_on" : [
+            {
+               "task_key" : "FF2STG_Gestart"
+            }
+         ],
+         "description" : "",
+         "email_notifications" : {},
+         "existing_cluster_id" : "%CLUSTER_ID%",
+         "max_retries" : 3,
+         "min_retry_interval_millis" : 2000,
+         "notebook_task" : {
+            "notebook_path" : "/Workspace/Users/EXP_BITLOCKER",
+            "source" : "WORKSPACE"
+         },
+         "notification_settings" : {
+            "alert_on_last_attempt" : false,
+            "no_alert_for_canceled_runs" : false,
+            "no_alert_for_skipped_runs" : false
+         },
+         "retry_on_timeout" : false,
+         "run_if" : "ALL_SUCCESS",
+         "task_key" : "LOOKUP_V_D_BRONSYS_ID",
+         "webhook_notifications" : {}
+      },
+      {
+         "depends_on" : [
+            {
+               "task_key" : "LOOKUP_V_D_BRONSYS_ID"
+            }
+         ],
+         "description" : "",
+         "email_notifications" : {},
+         "existing_cluster_id" : "%CLUSTER_ID%",
+         "max_retries" : 3,
+         "min_retry_interval_millis" : 2000,
+         "notebook_task" : {
+            "base_parameters" : {
+               "V_D_BRONSYS_ID" : ""
+            },
+            "notebook_path" : "/Workspace/Users/EXP_BITLOCKER_Doorstart",
+            "source" : "WORKSPACE"
+         },
+         "notification_settings" : {
+            "alert_on_last_attempt" : false,
+            "no_alert_for_canceled_runs" : false,
+            "no_alert_for_skipped_runs" : false
+         },
+         "retry_on_timeout" : false,
+         "run_if" : "ALL_SUCCESS",
+         "task_key" : "Doorstart",
+         "webhook_notifications" : {}
+      },
+      {
+         "depends_on" : [
+            {
+               "task_key" : "Doorstart"
+            }
+         ],
+         "description" : "",
+         "email_notifications" : {},
+         "existing_cluster_id" : "%CLUSTER_ID%",
+         "max_retries" : 3,
+         "min_retry_interval_millis" : 2000,
+         "notebook_task" : {
+            "notebook_path" : "/Workspace/Users/EXP_BITLOCKER",
+            "source" : "WORKSPACE"
+         },
+         "notification_settings" : {
+            "alert_on_last_attempt" : false,
+            "no_alert_for_canceled_runs" : false,
+            "no_alert_for_skipped_runs" : false
+         },
+         "retry_on_timeout" : false,
+         "run_if" : "ALL_SUCCESS",
+         "task_key" : "EXP_INTUNE_BITLOCKER_00_UPDATE_VLG",
+         "webhook_notifications" : {}
+      },
+      {
+         "depends_on" : [
+            {
+               "task_key" : "EXP_INTUNE_BITLOCKER_00_UPDATE_VLG"
+            }
+         ],
+         "description" : "",
+         "email_notifications" : {},
+         "existing_cluster_id" : "%CLUSTER_ID%",
+         "max_retries" : 3,
+         "min_retry_interval_millis" : 2000,
+         "notebook_task" : {
+            "notebook_path" : "/Workspace/Users/EXP_BITLOCKER",
+            "source" : "WORKSPACE"
+         },
+         "notification_settings" : {
+            "alert_on_last_attempt" : false,
+            "no_alert_for_canceled_runs" : false,
+            "no_alert_for_skipped_runs" : false
+         },
+         "retry_on_timeout" : false,
+         "run_if" : "ALL_SUCCESS",
+         "task_key" : "EXP_INTUNE_BITLOCKER_01_LOAD",
+         "webhook_notifications" : {}
+      },
+      {
+         "depends_on" : [
+            {
+               "task_key" : "EXP_INTUNE_BITLOCKER_01_LOAD"
+            }
+         ],
+         "description" : "",
+         "email_notifications" : {},
+         "existing_cluster_id" : "%CLUSTER_ID%",
+         "max_retries" : 3,
+         "min_retry_interval_millis" : 2000,
+         "notebook_task" : {
+            "notebook_path" : "/Workspace/Users/EXP_BITLOCKER",
+            "source" : "WORKSPACE"
+         },
+         "notification_settings" : {
+            "alert_on_last_attempt" : false,
+            "no_alert_for_canceled_runs" : false,
+            "no_alert_for_skipped_runs" : false
+         },
+         "retry_on_timeout" : false,
+         "run_if" : "ALL_SUCCESS",
+         "task_key" : "EXP_SCCM_SW_02_UPDATE_FK",
+         "webhook_notifications" : {}
+      },
+      {
+         "depends_on" : [
+            {
+               "task_key" : "EXP_SCCM_SW_02_UPDATE_FK"
+            }
+         ],
+         "description" : "",
+         "email_notifications" : {},
+         "existing_cluster_id" : "%CLUSTER_ID%",
+         "max_retries" : 3,
+         "min_retry_interval_millis" : 2000,
+         "notebook_task" : {
+            "notebook_path" : "/Workspace/Users/EXP_BITLOCKER",
+            "source" : "WORKSPACE"
+         },
+         "notification_settings" : {
+            "alert_on_last_attempt" : false,
+            "no_alert_for_canceled_runs" : false,
+            "no_alert_for_skipped_runs" : false
+         },
+         "retry_on_timeout" : false,
+         "run_if" : "ALL_SUCCESS",
+         "task_key" : "EXP_INTUNE_BITLOCKER_03_INTUNE_ID",
+         "webhook_notifications" : {}
+      },
+      {
+         "depends_on" : [
+            {
+               "task_key" : "EXP_SCCM_SW_02_UPDATE_FK"
+            },
+            {
+               "task_key" : "EXP_INTUNE_BITLOCKER_03_INTUNE_ID"
+            },
+            {
+               "task_key" : "EXP_INTUNE_BITLOCKER_01_LOAD"
+            },
+            {
+               "task_key" : "EXP_INTUNE_BITLOCKER_00_UPDATE_VLG"
+            },
+            {
+               "task_key" : "LOOKUP_V_D_BRONSYS_ID"
+            },
+            {
+               "task_key" : "FF2STG_Gestart"
+            }
+         ],
+         "description" : "",
+         "email_notifications" : {},
+         "existing_cluster_id" : "%CLUSTER_ID%",
+         "notification_settings" : {
+            "alert_on_last_attempt" : false,
+            "no_alert_for_canceled_runs" : false,
+            "no_alert_for_skipped_runs" : false
+         },
+         "run_if" : "ALL_FAILED",
+         "spark_python_task" : {
+            "python_file" : "/Workspace/runTest.py"
+         },
+         "task_key" : "FF2STG_Fouten1",
+         "webhook_notifications" : {}
+      },
+      {
+         "depends_on" : [
+            {
+               "task_key" : "EXP_INTUNE_BITLOCKER_03_INTUNE_ID"
+            }
+         ],
+         "description" : "",
+         "email_notifications" : {},
+         "existing_cluster_id" : "%CLUSTER_ID%",
+         "max_retries" : 3,
+         "min_retry_interval_millis" : 2000,
+         "notebook_task" : {
+            "notebook_path" : "/Workspace/Users/EXP_BITLOCKER",
+            "source" : "WORKSPACE"
+         },
+         "notification_settings" : {
+            "alert_on_last_attempt" : false,
+            "no_alert_for_canceled_runs" : false,
+            "no_alert_for_skipped_runs" : false
+         },
+         "retry_on_timeout" : false,
+         "run_if" : "ALL_SUCCESS",
+         "task_key" : "FF2STG_OK",
+         "webhook_notifications" : {}
+      },
+      {
+         "depends_on" : [
+            {
+               "task_key" : "FF2STG_Fouten1"
+            }
+         ],
+         "description" : "",
+         "email_notifications" : {},
+         "existing_cluster_id" : "%CLUSTER_ID%",
+         "max_retries" : 3,
+         "min_retry_interval_millis" : 2000,
+         "notebook_task" : {
+            "notebook_path" : "/Workspace/Users/EXP_BITLOCKER",
+            "source" : "WORKSPACE"
+         },
+         "notification_settings" : {
+            "alert_on_last_attempt" : false,
+            "no_alert_for_canceled_runs" : false,
+            "no_alert_for_skipped_runs" : false
+         },
+         "retry_on_timeout" : false,
+         "run_if" : "ALL_SUCCESS",
+         "task_key" : "FF2STG_Fouten",
+         "webhook_notifications" : {}
+      },
+      {
+         "depends_on" : [
+            {
+               "task_key" : "FF2STG_Fouten"
+            }
+         ],
+         "description" : "",
+         "email_notifications" : {},
+         "job_cluster_key" : "auto_scaling_cluster",
+         "notification_settings" : {
+            "alert_on_last_attempt" : false,
+            "no_alert_for_canceled_runs" : false,
+            "no_alert_for_skipped_runs" : false
+         },
+         "run_if" : "ALL_SUCCESS",
+         "spark_python_task" : {
+            "python_file" : "/%TASK_PATH%/EXP_BITLOCKER_BITLOCKER_NOK_SHELL_COMMAND.py"
+         },
+         "task_key" : "BITLOCKER_NOK",
+         "webhook_notifications" : {}
+      },
+      {
+         "depends_on" : [
+            {
+               "task_key" : "BITLOCKER_NOK"
+            }
+         ],
+         "description" : "",
+         "email_notifications" : {},
+         "existing_cluster_id" : "%CLUSTER_ID%",
+         "notification_settings" : {
+            "alert_on_last_attempt" : false,
+            "no_alert_for_canceled_runs" : false,
+            "no_alert_for_skipped_runs" : false
+         },
+         "run_if" : "ALL_SUCCESS",
+         "spark_python_task" : {
+            "python_file" : "/Workspace/runTest.py"
+         },
+         "task_key" : "BITLOCKER_NOK_FAILED",
+         "webhook_notifications" : {}
+      }
+   ],
+   "timeout_seconds" : 86400,
+   "webhook_notifications" : {}
+}
